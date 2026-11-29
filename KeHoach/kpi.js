@@ -21,7 +21,7 @@
          // ================= LINK TẮT RIÊNG CHO ADMIN =================
 // Đổi chuỗi dưới đây thành một mã riêng chỉ bạn biết (chữ, số, không dấu, không khoảng trắng).
 // Sau đó bookmark link dạng: https://...trang-cua-ban...#vaongay=MA_CUA_BAN
-const KPI_ADMIN_SHORTCUT_CODE = 'pnhung72';
+const KPI_ADMIN_SHORTCUT_CODE = 'hung72xyznp!tuchonma889';
 
 function checkAdminShortcutLink() {
     const hash = window.location.hash || '';
