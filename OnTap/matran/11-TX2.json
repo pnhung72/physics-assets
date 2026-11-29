@@ -1,0 +1,111 @@
+{
+ "matrixData": {
+  "11_1_5": {
+   "multipleChoice": {
+    "B": 2,
+    "H": 1,
+    "VD": 1,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 1,
+    "VD": 1,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "11_1_6": {
+   "multipleChoice": {
+    "B": 2,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 1,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "11_1_7": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 1,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 1,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  }
+ },
+ "testTopic": "TX2",
+ "requiredCounts": {
+  "multipleChoice": {
+   "B": 5,
+   "H": 2,
+   "VD": 1,
+   "VDC": 0
+  },
+  "trueFalse": {
+   "B": 0,
+   "H": 1,
+   "VD": 3,
+   "VDC": 0
+  },
+  "essay": {
+   "B": 0,
+   "H": 0,
+   "VD": 1,
+   "VDC": 0
+  },
+  "essay_multi": {
+   "B": 0,
+   "H": 0,
+   "VD": 0,
+   "VDC": 0
+  }
+ },
+ "timestamp": "2026-11-29T08:57:12.261Z",
+ "version": "1.0"
+}
