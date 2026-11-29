@@ -33,19 +33,32 @@
          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
          overflow: hidden;
          }
-         .kpi-system .kpi-login-screen {
-         padding: 40px;
-         text-align: center;
-         background: white;
-         }
-         .kpi-system .kpi-login-form {
-         max-width: 400px;
-         margin: 0 auto;
-         padding: 30px;
-         background: var(--kpi-light-color);
-         border-radius: 10px;
-         box-shadow: var(--kpi-box-shadow);
-         }
+.kpi-system .kpi-login-screen {
+padding: 20px;
+text-align: center;
+background: white;
+max-height: 85vh;
+overflow-y: auto;
+box-sizing: border-box;
+}
+.kpi-system .kpi-login-divider {
+display: flex;
+align-items: center;
+text-align: center;
+color: var(--kpi-gray-color);
+font-size: 12px;
+margin: 14px 0;
+}
+.kpi-system .kpi-login-divider::before,
+.kpi-system .kpi-login-divider::after {
+content: "";
+flex: 1;
+border-bottom: 1px solid #ddd;
+}
+.kpi-system .kpi-login-divider span {
+padding: 0 10px;
+white-space: nowrap;
+}
          .kpi-system .kpi-login-form h2 {
          margin-bottom: 20px;
          color: var(--kpi-primary-color);
@@ -433,17 +446,29 @@
          margin: 10px 0;
          border-left: 4px solid var(--kpi-success-color);
          }
-         .kpi-system .kpi-admin-panel {
-         background: #fff3e0;
-         padding: 15px;
-         border-radius: 8px;
-         margin: 15px 0;
-         border-left: 4px solid var(--kpi-warning-color);
-         }
-         .kpi-system .kpi-admin-btn {
-         background: var(--kpi-warning-color);
-         margin-top: 10px;
-         }
+.kpi-system .kpi-admin-panel {
+background: #fff3e0;
+padding: 15px;
+border-radius: 8px;
+margin: 15px 0;
+border-left: 4px solid var(--kpi-warning-color);
+}
+.kpi-system .kpi-admin-panel-top {
+margin: 0 0 4px 0;
+padding: 10px;
+}
+.kpi-system .kpi-admin-btn {
+background: var(--kpi-warning-color);
+margin-top: 0;
+font-weight: 700;
+font-size: 16px;
+padding: 14px;
+box-shadow: 0 2px 8px rgba(255, 152, 0, 0.4);
+}
+.kpi-system .kpi-real-data {
+font-size: 12px;
+padding: 6px 10px;
+}
          .kpi-system .kpi-modal {
          display: none;
          position: fixed;
