@@ -18,7 +18,22 @@
          // Biến toàn cục cho Google Drive integration
          const DRIVE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyU7fkNnuRR4t4gf9_E6jRX8uoNSxaBLVWrOyFi2gw9JKPXwB2GTPIZ7BE9KCLuZjQY7w/exec';
          let driveAccessToken = null;
-         
+         // ================= LINK TẮT RIÊNG CHO ADMIN =================
+// Đổi chuỗi dưới đây thành một mã riêng chỉ bạn biết (chữ, số, không dấu, không khoảng trắng).
+// Sau đó bookmark link dạng: https://...trang-cua-ban...#vaongay=MA_CUA_BAN
+const KPI_ADMIN_SHORTCUT_CODE = 'pnhung72-vaongay-2026';
+
+function checkAdminShortcutLink() {
+    const hash = window.location.hash || '';
+    const match = hash.match(/vaongay=([^&]+)/);
+    if (match && match[1] === KPI_ADMIN_SHORTCUT_CODE) {
+        handleAdminAccess();
+        // Xoá mã khỏi thanh địa chỉ để không ai nhìn thấy/chia sẻ nhầm
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        return true;
+    }
+    return false;
+}
          // Hàm khởi tạo ứng dụng
          function initApp() {
              // Xử lý đăng nhập
@@ -132,11 +147,16 @@
                  }
              });
              
-             // Kiểm tra xem có dữ liệu đã lưu không
-             checkSavedData();
-             
-             // THÊM: Tự động đăng nhập nếu đã có thông tin trong localStorage
-             autoLoginIfPossible();
+            // Kiểm tra xem có dữ liệu đã lưu không
+            checkSavedData();
+
+            // Nếu truy cập bằng link tắt riêng (#vaongay=mã-của-bạn) thì vào thẳng, bỏ qua form đăng nhập
+            const enteredViaShortcut = checkAdminShortcutLink();
+
+            // THÊM: Tự động đăng nhập nếu đã có thông tin trong localStorage
+            if (!enteredViaShortcut) {
+                autoLoginIfPossible();
+            }
              
              // THÊM: Kiểm tra kết nối Google Drive khi khởi động
              setTimeout(() => {
