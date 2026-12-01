@@ -1,0 +1,20 @@
+{
+ "capNhat": "2026-12-01T23:51:20.104Z",
+ "items": [
+  {
+   "lop": "10",
+   "loai": "TX2",
+   "file": "10-TX2.json"
+  },
+  {
+   "lop": "11",
+   "loai": "TX2",
+   "file": "11-TX2.json"
+  },
+  {
+   "lop": "12",
+   "loai": "CK1",
+   "file": "12-CK1.json"
+  }
+ ]
+}
