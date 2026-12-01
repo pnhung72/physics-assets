@@ -756,6 +756,7 @@
     var rep;
     try {
       rep = inspect(examPackages, opts);
+      try { if (root && root.ExamQA) root.ExamQA.lastReport = rep; } catch (e) {}
     } catch (err) {
       if (typeof console !== 'undefined') console.error('[ExamQA] gate lỗi, bỏ qua kiểm tra:', err);
       notify('⚠️ Bộ kiểm tra chất lượng gặp lỗi nên bỏ qua (' + (err && err.message) + ').', 'warning');
