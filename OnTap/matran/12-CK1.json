@@ -314,6 +314,29 @@
    "VDC": 0
   }
  },
- "timestamp": "2026-11-28T02:32:14.410Z",
- "version": "1.0"
+ "timestamp": "2026-12-01T23:53:19.960Z",
+ "version": "1.1",
+ "settings": {
+  "v": 1,
+  "tfByItem": true,
+  "tfStrict": true,
+  "borrow": true,
+  "purpose": "regular",
+  "thoiGian": 75,
+  "controls": {
+   "test-grade": "10",
+   "test-task": "TX1",
+   "matrix-selector": "matrix_12_2_12_CK1_944640",
+   "ck-gk-percent": "30",
+   "es-preset": "custom",
+   "es-mc": "0.5",
+   "es-tf1": "0.75",
+   "es-tf2": "1.5",
+   "es-tf3": "2.25",
+   "es-tf4": "3",
+   "es-sa": "3",
+   "es-es": "3"
+  },
+  "scoring": "GK"
+ }
 }
