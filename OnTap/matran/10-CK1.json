@@ -1,0 +1,446 @@
+{
+ "matrixData": {
+  "10_1_1": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "10_1_2": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "10_1_3": {
+   "multipleChoice": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "10_2_4": {
+   "multipleChoice": {
+    "B": 0,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "10_2_5": {
+   "multipleChoice": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 1,
+    "VDC": 0
+   }
+  },
+  "10_2_6": {
+   "multipleChoice": {
+    "B": 0,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "10_2_7": {
+   "multipleChoice": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "10_2_8": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "10_2_9": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 1,
+    "VDC": 0
+   }
+  },
+  "10_2_10": {
+   "multipleChoice": {
+    "B": 0,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 1,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "10_2_11": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "10_2_12": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 1,
+    "VDC": 0
+   }
+  },
+  "10_3_13": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 1,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "10_3_14": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "10_3_15": {
+   "multipleChoice": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 1,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 1,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  }
+ },
+ "testTopic": "CK1",
+ "requiredCounts": {
+  "multipleChoice": {
+   "B": 8,
+   "H": 4,
+   "VD": 0,
+   "VDC": 0
+  },
+  "trueFalse": {
+   "B": 5,
+   "H": 2,
+   "VD": 0,
+   "VDC": 0
+  },
+  "essay": {
+   "B": 1,
+   "H": 1,
+   "VD": 2,
+   "VDC": 0
+  },
+  "essay_multi": {
+   "B": 0,
+   "H": 0,
+   "VD": 3,
+   "VDC": 0
+  }
+ },
+ "timestamp": "2026-12-02T12:01:26.940Z",
+ "version": "1.1",
+ "settings": {
+  "v": 1,
+  "tfByItem": true,
+  "tfStrict": true,
+  "borrow": true,
+  "purpose": "final",
+  "thoiGian": 55,
+  "controls": {
+   "test-grade": "10",
+   "test-task": "TX1",
+   "matrix-selector": "matrix_10_3_15_CK1_846886",
+   "ck-gk-percent": "30",
+   "es-preset": "custom",
+   "es-mc": "0.5",
+   "es-tf1": "0.75",
+   "es-tf2": "1.5",
+   "es-tf3": "2.25",
+   "es-tf4": "3",
+   "es-sa": "3",
+   "es-es": "3"
+  },
+  "scoring": "GK"
+ }
+}
