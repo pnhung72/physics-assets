@@ -392,7 +392,7 @@ function buildUI() {
   box.style.cssText = 'display:none;position:fixed;inset:0;z-index:99991;background:rgba(15,23,42,.55);overflow:auto';
   box.innerHTML =
     '<div style="background:#fff;color:#0f172a;max-width:780px;margin:24px auto;padding:16px 18px;border-radius:12px;font-size:14px">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Đề kiểm tra chung toàn khối</b><button id="ekp-x" type="button" style="border:0;background:none;font-size:20px;cursor:pointer">✕</button></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Đề kiểm tra chung toàn khối</b><button id="ekp-x" type="button" aria-label="Close" style="border:1px solid #94a3b8!important;background:#e2e8f0!important;color:#0f172a!important;box-shadow:none!important;border-radius:6px;padding:2px 10px;font-size:18px;font-weight:700;line-height:1.2;cursor:pointer">✕</button></div>' +
     '<div style="margin:8px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center">' +
     'Khối <select id="ekp-khoi"><option value="10">10 (A7, A9, A13)</option><option value="11">11 (B11, B12, B15)</option></select>' +
     ' Số câu TN <input id="ekp-n-tn" type="number" value="18" min="0" style="width:52px"> Đ/S <input id="ekp-n-ds" type="number" value="4" min="0" style="width:46px"> TLN <input id="ekp-n-tln" type="number" value="6" min="0" style="width:46px">' +
