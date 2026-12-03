@@ -672,9 +672,10 @@
             g++;
           });
         });
+        var chk = ''; try { chk = (window.TNMakerQR && window.TNMakerQR.checkOf) ? window.TNMakerQR.checkOf(exam) : ''; } catch (e) { chk = ''; }
         var bullet = function (t) { return para([run(t, { size: small })], { numbering: { reference: 'guide-bullets', level: 0 }, spacing: { after: 40 }, shading: { type: D.ShadingType.CLEAR, fill: 'F2F2F2', color: 'auto' } }); };
         sections.push({ properties: pageProps(), footers: { default: footerFor('Mã đề ' + code + ' – Đáp án') }, children: [
-          para([run('ĐÁP ÁN CHI TIẾT - MÃ ĐỀ ' + code, { bold: true, size: ctx.size + 2 })], { alignment: D.AlignmentType.CENTER, spacing: { before: 120, after: 200 } }),
+          para([run('ĐÁP ÁN CHI TIẾT - MÃ ĐỀ ' + code, { bold: true, size: ctx.size + 2 })].concat(chk ? [run('   (Mã kiểm: ' + chk + ')', { size: small })] : []), { alignment: D.AlignmentType.CENTER, spacing: { before: 120, after: 200 } }),
           new D.Table({ width: { size: CONTENT_W, type: D.WidthType.DXA }, columnWidths: AW, rows: rows }),
           para([run('HƯỚNG DẪN CHẤM:', { bold: true, size: small })], { spacing: { before: 300, after: 60 }, keepNext: true, shading: { type: D.ShadingType.CLEAR, fill: 'F2F2F2', color: 'auto' } }),
           bullet('Phần I: Mỗi câu trắc nghiệm đúng được 0,25 điểm.'),
@@ -730,7 +731,9 @@
     return Promise.resolve(loadDocx()).then(function () { return build(examPackages, opt); }).then(function (doc) {
       return D.Packer.toBlob(doc).then(function (blob) {
         var a = document.createElement('a'), url = URL.createObjectURL(blob);
-        a.href = url; a.download = 'Goi_de_thi_' + new Date().toISOString().slice(0, 19).replace(/:/g, '-') + '.docx';
+        var __stamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
+        window.__tnmStamp = __stamp; window.__tnmStampT = Date.now();   // để file QR đi cùng lần xuất mang cùng dấu thời gian
+        a.href = url; a.download = 'Goi_de_thi_' + __stamp + '.docx';
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
         return { missingImages: doc.__missingImages || 0 };

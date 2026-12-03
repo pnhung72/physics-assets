@@ -1,4 +1,4 @@
-/* tnmaker_bundle9.js = tnmaker_qr_export (v1.3) + tnmaker_answer_parser (v1.2) + tnmaker_drive (v1.5) + tnmaker_form (v1.1)
+/* tnmaker_bundle10.js = tnmaker_qr_export (v1.4: mã kiểm + dấu thời gian trùng Gói đề + báo lỗi đáp án trống)  + tnmaker_answer_parser (v1.2) + tnmaker_drive (v1.5) + tnmaker_form (v1.1)
    Chỉ tạo QR cho Phần I, II, III (TNMaker tự chấm). Phần IV tự luận chấm tay → không đưa vào QR. */
 /*!
  * tnmaker_qr_export.js  (v1.2)
@@ -30,15 +30,18 @@ function tnmCollectParts(exam) {
       var p = window.ExamRules ? window.ExamRules.partOf(t) : null;
       if (buckets[p]) buckets[p].push(q);
    });
-   var r = { mc: [], tf: [], sa: [] };
-   buckets.I.forEach(function (q) {
+   var r = { mc: [], tf: [], sa: [], problems: [] };
+   buckets.I.forEach(function (q, n) {
       var i = (q.choices || []).findIndex(function (c) { return c.isCorrect === true || c.answer === 'true' || c.answer === true; });
-      r.mc.push(i >= 0 ? String.fromCharCode(65 + i) : '');
+      var nOk = (q.choices || []).filter(function (c) { return c.isCorrect === true || c.answer === 'true' || c.answer === true; }).length;
+      if (nOk !== 1) r.problems.push('Phần I câu ' + (n + 1) + (nOk ? ' có ' + nOk + ' đáp án đúng' : ' chưa có đáp án đúng'));
+      r.mc.push(i >= 0 ? String.fromCharCode(65 + i) : '?');   // '?' giữ đúng vị trí, không làm lệch các câu sau
    });
-   buckets.II.forEach(function (q) {
+   buckets.II.forEach(function (q, n) {
+      if ((q.subQuestions || []).length !== 4) r.problems.push('Phần II câu ' + (n + 1) + ' có ' + (q.subQuestions || []).length + ' ý (cần 4)');
       r.tf.push((q.subQuestions || []).map(function (s) { return (s.answer === true || s.answer === 'true') ? 'Đ' : 'S'; }).join(''));
    });
-   buckets.III.forEach(function (q) {
+   buckets.III.forEach(function (q, n) {
       var a = Array.isArray(q.answer) ? q.answer[0] : q.answer;
       a = String(a == null ? '' : a).replace(/<[^>]*>/g, '').replace(/\\[()\[\]]|\$/g, '')
          .replace(/\{,\}/g, ',')                                  // LaTeX 2{,}5 → 2,5
@@ -46,6 +49,7 @@ function tnmCollectParts(exam) {
          .replace(/\\(?:text|mathrm)\{[^}]*\}/g, '')              // bỏ đơn vị dạng \text{m/s}
          .replace(/[{}]/g, '')
          .replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/,/g, '.');   // dạng chuẩn: dấu chấm
+      if (a === '') r.problems.push('Phần III câu ' + (n + 1) + ' không có đáp án');
       r.sa.push(a);
    });
    return r;
@@ -97,7 +101,7 @@ async function exportTNMakerExcel(examPackages) {
    res.cols.forEach(function (c) { for (var i = 0; i < res.nQ; i++) if (!c.ans[i]) blank.push('mã ' + c.code + ' câu ' + (i + 1)); });
    var a = document.createElement('a');
    var url = URL.createObjectURL(res.blob);
-   a.href = url; a.download = 'Dap_an_TNMaker_' + new Date().toISOString().slice(0, 10) + '.xlsx';
+   a.href = url; a.download = 'Dap_an_TNMaker_' + tnmStamp() + '.xlsx';
    document.body.appendChild(a); a.click(); document.body.removeChild(a);
    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
    if (blank.length) notify('⚠️ File đáp án TNMaker còn ô trống: ' + blank.slice(0, 5).join(', ') + (blank.length > 5 ? '…' : ''), 'warning');
@@ -110,6 +114,9 @@ async function exportTNMakerExcel(examPackages) {
 var TNM_QR_URL = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
 var TNM_QR_MAX_BYTES = 1700;   // vượt mức này thì tách thành nhiều QR cho dễ quét
 function tnmByteLen(s) { return new TextEncoder().encode(s).length; }
+// Dấu thời gian: dùng đúng dấu của file Gói đề vừa xuất (exam_docx_export ghi window.__tnmStamp); quá 2 phút thì tạo mới
+function tnmStamp() { var t = window.__tnmStampT; if (window.__tnmStamp && t && Date.now() - t < 120000) return window.__tnmStamp; return new Date().toISOString().slice(0, 19).replace(/:/g, '-'); }
+function tnmFnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
 function tnmGroupItems(items) {
    var groups = [], cur = {}, curN = 0;
    function str(o) { var x = JSON.parse(JSON.stringify(o)); x.success = true; x.type = 5; return JSON.stringify(x); }
@@ -126,6 +133,8 @@ function tnmItemOf(code, r, opts) {
    if (opts && opts.trimHash) s = s.replace(/#+$/, '');   // đề chỉ có Phần I/II: bỏ # thừa ở cuối
    return [String(code), s];
 }
+// Mã kiểm 4 ký tự của từng mã đề (băm từ bộ đáp án). In cả ở trang đáp án của Gói đề lẫn trang QR để đối chiếu cùng một lần xuất.
+function tnmCheckOf(exam) { var r = tnmCollectParts(exam); return ('00000000' + tnmFnv(String(exam.code) + '|' + tnmItemOf(exam.code, r)[1]).toString(16).toUpperCase()).slice(-4); }
 function tnmQrPayloads(examPackages) {
    return tnmGroupItems(examPackages.map(function (e) { return tnmItemOf(e.code, tnmCollectParts(e)); }));
 }
@@ -169,6 +178,7 @@ async function tnmBuildQrDocx(D, groups, pngs, meta) {
       kids.push(new P({ alignment: AL.CENTER, children: [new T({ text: 'MÃ QR ĐÁP ÁN – TNMAKER (Smart Test)', bold: true, size: 30, font: 'Times New Roman' })] }));
       if (meta && meta.title) kids.push(new P({ alignment: AL.CENTER, children: [new T({ text: meta.title, size: 26, font: 'Times New Roman' })] }));
       kids.push(new P({ alignment: AL.CENTER, spacing: { before: 120, after: 120 }, children: [new T({ text: 'Mã đề: ' + g.codes.join(', ') + (groups.length > 1 ? '   (QR ' + (i + 1) + '/' + groups.length + ')' : ''), size: 26, font: 'Times New Roman' })] }));
+      if (meta && meta.checks) { var ck = meta.checks.filter(function (c) { return g.codes.indexOf(c.split('=')[0]) >= 0; }); if (ck.length) kids.push(new P({ alignment: AL.CENTER, children: [new T({ text: 'Bộ đề ' + (meta.stamp || '') + ' · Mã kiểm (phải trùng dòng "Mã kiểm" ở trang đáp án của file Gói đề): ' + ck.join(', '), size: 20, font: 'Times New Roman' })] })); }
       kids.push(new P({ alignment: AL.CENTER, children: [new D.ImageRun({ type: 'png', data: pngs[i], transformation: { width: 380, height: 380 } })] }));
       if (meta && meta.barem && meta.barem.length && i === 0) {
          kids.push(new P({ spacing: { before: 200 }, children: [new T({ text: 'Barem điểm (trích từ file đáp án – cài trong app TNMaker nếu cần):', bold: true, size: 22, font: 'Times New Roman' })] }));
@@ -189,11 +199,14 @@ async function tnmRender(groups, meta) {
 }
 async function exportTNMakerQR(examPackages, config) {
    var groups = tnmQrPayloads(examPackages);
-   var cfg = config || window.currentExportConfig || {}, stamp = new Date().toISOString().slice(0, 10);
-   var r = await tnmRender(groups, { title: cfg.examName || '' });
+   var cfg = config || window.currentExportConfig || {}, stamp = tnmStamp();
+   var problems = [], checks = [];
+   examPackages.forEach(function (e) { var pr = tnmCollectParts(e); (pr.problems || []).forEach(function (m) { problems.push('mã ' + e.code + ': ' + m); }); checks.push(String(e.code) + '=' + tnmCheckOf(e)); });
+   if (problems.length) notify('⚠️ QR đáp án có chỗ cần kiểm tra (ghi dấu ? trong QR): ' + problems.slice(0, 4).join(' | ') + (problems.length > 4 ? ' … (+' + (problems.length - 4) + ')' : ''), 'warning');
+   var r = await tnmRender(groups, { title: cfg.examName || '', checks: checks, stamp: stamp });
    if (r.kind === 'docx') tnmSave(r.blob, 'QR_dap_an_TNMaker_' + stamp + '.docx');
    else r.pngs.forEach(function (b, i) { tnmSave(new Blob([b], { type: 'image/png' }), 'QR_dap_an_TNMaker_' + stamp + '_' + (i + 1) + '.png'); });
-   notify('✅ Đã xuất ' + groups.length + ' mã QR đáp án TNMaker (' + examPackages.length + ' mã đề).', 'success');
+   notify('✅ Đã xuất ' + groups.length + ' mã QR đáp án TNMaker (' + examPackages.length + ' mã đề) — bộ đề ' + stamp + '.', 'success');
    return groups;
 }
 
@@ -204,7 +217,7 @@ async function run(examPackages, config) {
    if (window.TNM_EXPORT_XLSX) { try { out.xlsx = await exportTNMakerExcel(examPackages); } catch (e) { console.error('TNMaker xlsx:', e); } }
    return out;
 }
-window.TNMakerQR = { run: run, exportQR: exportTNMakerQR, exportExcel: exportTNMakerExcel, payloads: tnmQrPayloads, payloadsFromMap: tnmQrPayloadsFromMap, render: tnmRender, buildXlsxFromMap: tnmXlsxFromMap, version: '1.3' };
+window.TNMakerQR = { run: run, exportQR: exportTNMakerQR, exportExcel: exportTNMakerExcel, payloads: tnmQrPayloads, payloadsFromMap: tnmQrPayloadsFromMap, render: tnmRender, buildXlsxFromMap: tnmXlsxFromMap, checkOf: tnmCheckOf, stamp: tnmStamp, version: '1.4' };
 })();
 
 ;
