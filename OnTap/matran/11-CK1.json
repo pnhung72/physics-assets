@@ -1,0 +1,342 @@
+{
+ "matrixData": {
+  "11_1_1": {
+   "multipleChoice": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "11_1_2": {
+   "multipleChoice": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "11_1_3": {
+   "multipleChoice": {
+    "B": 0,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "11_1_4": {
+   "multipleChoice": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 1,
+    "VDC": 0
+   }
+  },
+  "11_1_5": {
+   "multipleChoice": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "11_1_6": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "11_2_8": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 1,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "11_2_9": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 1,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "11_2_11": {
+   "multipleChoice": {
+    "B": 2,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 1,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   }
+  },
+  "11_2_12": {
+   "multipleChoice": {
+    "B": 2,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 1,
+    "VDC": 0
+   }
+  },
+  "11_2_13": {
+   "multipleChoice": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "trueFalse": {
+    "B": 0,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay": {
+    "B": 1,
+    "H": 0,
+    "VD": 0,
+    "VDC": 0
+   },
+   "essay_multi": {
+    "B": 0,
+    "H": 0,
+    "VD": 1,
+    "VDC": 0
+   }
+  }
+ },
+ "testTopic": "CK1",
+ "requiredCounts": {
+  "multipleChoice": {
+   "B": 8,
+   "H": 4,
+   "VD": 0,
+   "VDC": 0
+  },
+  "trueFalse": {
+   "B": 4,
+   "H": 4,
+   "VD": 0,
+   "VDC": 0
+  },
+  "essay": {
+   "B": 2,
+   "H": 2,
+   "VD": 0,
+   "VDC": 0
+  },
+  "essay_multi": {
+   "B": 0,
+   "H": 0,
+   "VD": 3,
+   "VDC": 0
+  }
+ },
+ "timestamp": "2026-12-03T14:29:48.753Z",
+ "version": "1.1",
+ "settings": {
+  "v": 1,
+  "tfByItem": true,
+  "tfStrict": true,
+  "borrow": true,
+  "purpose": "regular",
+  "thoiGian": 20,
+  "controls": {
+   "test-grade": "10",
+   "test-task": "TX1",
+   "matrix-selector": "matrix_11_1_7_TX2_332885",
+   "ck-gk-percent": "30",
+   "es-preset": "custom",
+   "es-mc": "0.5",
+   "es-tf1": "0.75",
+   "es-tf2": "1.5",
+   "es-tf3": "2.25",
+   "es-tf4": "3",
+   "es-sa": "3",
+   "es-es": "3"
+  },
+  "scoring": "GK"
+ }
+}
