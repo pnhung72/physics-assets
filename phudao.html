@@ -19,6 +19,7 @@ button.ph{background:transparent;color:var(--pr);border:1px solid var(--pr)}butt
 .opt{display:block;padding:10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;cursor:pointer}
 .opt:has(input:checked){border-color:var(--pr);background:color-mix(in srgb,var(--pr) 12%,transparent)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+input.pin{-webkit-text-security:disc}
 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
 .top{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
 </style>
@@ -42,21 +43,31 @@ async function goi(action, data){
   if (!r.success) throw new Error(r.message || 'Có lỗi xảy ra');
   return r.data;
 }
-function loi(e){ if (/hết hạn|đăng nhập lại/.test(e.message)) { sessionStorage.removeItem('ptd_st'); st=''; return dangNhap(e.message); } app.innerHTML = '<div class="card"><p class="err">'+esc(e.message)+'</p><button onclick="trangChu()">Quay lại</button></div>'; }
+function loi(e){ if (/hết hạn|đăng nhập lại/.test(e.message)) { bai = null; sessionStorage.removeItem('ptd_st'); st=''; return dangNhap(e.message); } app.innerHTML = '<div class="card"><p class="err">'+esc(e.message)+'</p><button onclick="trangChu()">Quay lại</button></div>'; }
 
 function dangNhap(thongBao){
   clearInterval(timer);
-  app.innerHTML = '<div class="card"><h1>Tự học Vật lí</h1><p class="mu">Đăng nhập bằng ID và họ tên như trong danh sách lớp.</p>'
-   +'<input type="text" id="i1" placeholder="ID học sinh" autocomplete="off"><input type="text" id="i2" placeholder="Họ và tên" autocomplete="off"><input type="password" id="i3" placeholder="Mã riêng (6 số)" autocomplete="off" inputmode="numeric">'
+  app.innerHTML = '<div class="card"><h1>Tự học Vật lí</h1><p class="mu">Đăng nhập bằng ID, họ tên như trong danh sách lớp và mã riêng.</p>'
+   +'<input type="text" id="i1" placeholder="ID học sinh" autocomplete="off"><input type="text" id="i2" placeholder="Họ và tên" autocomplete="off"><input type="text" class="pin" id="i3" placeholder="Mã riêng (6 số)" autocomplete="off" inputmode="numeric">'
    +'<p class="err" id="e">'+esc(thongBao||'')+'</p><button id="b">Vào học</button></div>';
+  ['i1','i2','i3'].forEach(i => $(i).onkeydown = e => { if (e.key === 'Enter') $('b').click(); });
   $('b').onclick = async () => {
     $('b').disabled = true;
-    try { const d = await goi('ptdDangNhap', {id:$('i1').value, hoTen:$('i2').value, pin:$('i3').value}); st = d.token; sessionStorage.setItem('ptd_st', st); trangChu(); }
+    try { const d = await goi('ptdDangNhap', {id:$('i1').value, hoTen:$('i2').value, pin:$('i3').value}); st = d.token; sessionStorage.setItem('ptd_st', st); sessionStorage.setItem('ptd_id', $('i1').value.trim()); trangChu(); }
     catch(e){ $('e').textContent = e.message; $('b').disabled = false; }
   };
 }
 
+// Giữ bài đang làm để tải lại trang hoặc đăng nhập lại không bị mất
+function luuBai(){ try { sessionStorage.setItem('ptd_bai', JSON.stringify({id: sessionStorage.getItem('ptd_id'), bai})); } catch(e){} }
+function xoaBai(){ bai = null; sessionStorage.removeItem('ptd_bai'); }
+function baiDangDo(){
+  try { const x = JSON.parse(sessionStorage.getItem('ptd_bai')); return x && x.id === sessionStorage.getItem('ptd_id') ? x.bai : null; }
+  catch(e){ return null; }
+}
 async function trangChu(){
+  const cu = baiDangDo();
+  if (cu) { bai = cu; return lamBai(); }
   loading();
   try { hienLoTrinh(await goi('ptdLoTrinh')); } catch(e){ loi(e); }
 }
@@ -110,23 +121,37 @@ async function batDau(loai, maKN){
 }
 function lamBai(){
   let h = '<div class="top card"><div class="row"><b>'+({ChanDoan:'Bài chẩn đoán',Chot:'Câu chốt',CuoiChuKi:'Bài cuối chu kì',DuyTri:'Bài ôn lại'}[bai.loai]||'Bài làm')+'</b><b id="dh"></b></div></div>';
+  bai.da = bai.da || bai.cau.map(() => -1);
+  bai.han = bai.han || Date.now() + bai.gioiHanPhut*60000;
+  luuBai();
   bai.cau.forEach((q,i) => {
     h += '<div class="card"><p><b>Câu '+q.stt+'.</b> <span style="white-space:pre-wrap">'+esc(q.de)+'</span></p>'
-      + q.opts.map((o,j) => '<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"> '+'ABCD'[j]+'. '+esc(o)+'</label>').join('')+'</div>';
+      + q.opts.map((o,j) => '<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"'+(bai.da[i]===j?' checked':'')+'> '+'ABCD'[j]+'. '+esc(o)+'</label>').join('')+'</div>';
   });
   h += '<button id="nop">Nộp bài</button>';
   app.innerHTML = h; typeset(); window.scrollTo(0,0);
-  let con = bai.gioiHanPhut*60;
-  const cap = () => { $('dh').textContent = Math.floor(con/60)+':'+String(con%60).padStart(2,'0'); if (con<=0){ clearInterval(timer); nop(); } con--; };
-  cap(); timer = setInterval(cap, 1000);
-  $('nop').onclick = () => { const thieu = bai.cau.filter((_,i)=>!document.querySelector('input[name=q'+i+']:checked')).length;
+  app.onchange = e => { if (bai && e.target.type === 'radio') { bai.da[Number(e.target.name.slice(1))] = Number(e.target.value); luuBai(); } };
+  $('nop').onclick = () => { const thieu = bai.da.filter(x => x < 0).length;
     if (!thieu || confirm('Em còn '+thieu+' câu chưa làm. Vẫn nộp bài?')) nop(); };
+  // Tính theo giờ kết thúc nên trang bị ẩn xuống nền vẫn đúng giờ
+  const cap = () => { const con = Math.max(0, Math.ceil((bai.han - Date.now())/1000));
+    $('dh').textContent = Math.floor(con/60)+':'+String(con%60).padStart(2,'0'); if (!con) nop(); };
+  clearInterval(timer); timer = setInterval(cap, 500); cap();
 }
 async function nop(){
   clearInterval(timer);
-  const da = bai.cau.map((_,i) => { const c = document.querySelector('input[name=q'+i+']:checked'); return c ? Number(c.value) : -1; });
-  const aid = bai.aid; bai = null; loading('Đang chấm bài...');
-  try { ketQua(await goi('ptdNop', {aid, dapAn: JSON.stringify(da)})); } catch(e){ loi(e); }
+  loading('Đang chấm bài...');
+  let r;
+  try { r = await goi('ptdNop', {aid: bai.aid, dapAn: JSON.stringify(bai.da)}); }
+  catch(e){
+    if (/hết hạn|đăng nhập lại/.test(e.message)) return loi(e);
+    app.innerHTML = '<div class="card"><h2 class="wa">Chưa gửi được bài</h2><p class="err">'+esc(e.message)+'</p><p>Các câu em đã chọn vẫn còn. Kiểm tra mạng rồi bấm Gửi lại.</p><button id="gl">Gửi lại</button> <button class="ph" id="bo">Bỏ bài, về trang học</button></div>';
+    $('gl').onclick = nop;
+    $('bo').onclick = () => { if (confirm('Bỏ bài này? Các câu đã chọn sẽ mất.')) { xoaBai(); trangChu(); } };
+    return;
+  }
+  xoaBai();
+  try { ketQua(r); } catch(e){ loi(e); }
 }
 function ketQua(r){
   const nut = '<p><button onclick="trangChu()">Về trang học</button></p>';
@@ -145,7 +170,7 @@ function ketQua(r){
   else if (r.loai==='DuyTri') h += r.hoanTat ? '<h2 class="ok">Em đã giữ vững kiến thức. Hoàn tất!</h2>' : '<h2 class="wa">Cần ôn lại: '+r.canOnLai.map(esc).join('; ')+'</h2>';
   app.innerHTML = h+nut+'</div>'; typeset(); window.scrollTo(0,0);
 }
-function thoat(){ sessionStorage.removeItem('ptd_st'); st=''; dangNhap(); }
+function thoat(){ xoaBai(); sessionStorage.removeItem('ptd_st'); st=''; dangNhap(); }
 window.addEventListener('beforeunload', e => { if (bai) { e.preventDefault(); e.returnValue = ''; } });
 st ? trangChu() : dangNhap();
 </script>
