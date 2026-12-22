@@ -534,17 +534,19 @@ var MIME_GDOC = 'application/vnd.google-apps.document';
 
 // ===== Thư mục Drive (lớp 12: thêm sau, để trống = chưa ghi lên Drive) =====
 var FOLDERS = {
-   '10': { TX1: '1_GTP5wCXa7onGk4iAYX1Ts4Ps1poinNQ', TX2: '1ip_tnq96cVLtTtBxhFPtKYoGiuiQfZA4', TX4: '1lI166A9Xwh0iHQxMyIYvPpYqukp5_q9A', TX5: '1SoByDxZwC-X89Btr_IlW4sH_s1ttlfJe',
+   '10': { TX3: '1ygme31WV2IFRxl8dLlRY0SbC-RCTB1P1', TX6: '1mjWhaYMQhQy9xyZfp8P_E_kItNnGaH_l', TX1: '1_GTP5wCXa7onGk4iAYX1Ts4Ps1poinNQ', TX2: '1ip_tnq96cVLtTtBxhFPtKYoGiuiQfZA4', TX4: '1lI166A9Xwh0iHQxMyIYvPpYqukp5_q9A', TX5: '1SoByDxZwC-X89Btr_IlW4sH_s1ttlfJe',
           GK1: '19Rp2lfy9qcJuyCaM9yEcruOXL2V9nu8F', CK1: '1Fu5kC_rMeG_sBSqbxGBiA5O5Q80eA2Jo', GK2: '1EE3Iy9HI_EkNHaxJcuLNEzmo-hHclm-h', CK2: '1yaxmGHO-n11gytik6mXw26IJhmD9ExZi' },
-   '11': { TX1: '1WrrQJzehWRePGlP9prCUKEzqjchVWde7', TX2: '1k9G-f1iiSDPL-CN9JeheLwvoLhOkUNT2', TX4: '1HckVVWWzhpWl4A_WlyYSwX8Woic_NbUP', TX5: '1TpJpg9UuJkqXuck_CQa2p0IsduEP8vce',
+   '11': { TX3: '1fceZkeh2iLOiuNso0f1l7-3f4z8UkmZG', TX6: '18Tdt1J23WmKRLDoisEpRWOJ8LL3-2bw8', TX1: '1WrrQJzehWRePGlP9prCUKEzqjchVWde7', TX2: '1k9G-f1iiSDPL-CN9JeheLwvoLhOkUNT2', TX4: '1HckVVWWzhpWl4A_WlyYSwX8Woic_NbUP', TX5: '1TpJpg9UuJkqXuck_CQa2p0IsduEP8vce',
           GK1: '1qU8iSwBfOcVwvCA_r4wSOfKlF2gV20op', GK2: '1u_XU6sMw52INVOYj2vf5_0LsJpqK2jja', CK1: '1PY4lI5BnDbEQOK-7rocrGDPfrxbZaPlu', CK2: '1h0y5s1ZnYJqoJGRz4B4h8lqkp_vPEous' },
-   '12': {}
+   '12': { TX1: '182aUCZXvEos6fsopkLhRVp97ygsd0Dbv', TX2: '1lgO3Pf2B9yJdN7I-YQs96eL3IQQV8Dln', TX3: '1rabhymRI93CaEzXuEeSMqt_UfQ7z4aG_', TX4: '1JpZ5ZMS17HgfpI3wo_dqCM1XuBeIH2Xv',
+          TX5: '1eotnSI0wx7qMjNFuM3LIV_nVcqEoNIVC', TX6: '1VdC8pk7xwzeT3YqjqdZXBtc1TgWsxZIg', GK1: '1DvcsXbdGUs4j9kegYVqL4xXKLCbOv-6W', CK1: '1s5eblrHueVCx3c4LnT5WjOaWcSv2m_DB',
+          GK2: '1UZ0Aqn3Z0a7GXhaP06nAb-lsg0A20XPm', CK2: '1zLhPdqpsamT488XL8HM8hvOO3HHJjqjF' }
 };
 var TOOL_FOLDER = '1Umbn376GBd4E_c-qvNvcO8roraaNqFcm';
 var SAMPLE = { TX: '1TEQLUZo9LGGf58sZeGeJKWOG3N8WZKkJ', GK: '14qvSc9lzJnuVuhVilNYIYqp7ksL-obb-', CK: '1lhfBZ0N2cLa27H4yxiPVkWaB0L7L3sp_' };   // Đề mẫu = đề nhà trường
 function scanFolders() {
    var r = [{ id: SAMPLE.GK, label: 'Đề mẫu/GK' }, { id: SAMPLE.CK, label: 'Đề mẫu/CK' }];
-   ['10', '11', '12'].forEach(function (g) { ['TX1', 'TX2', 'TX4', 'TX5', 'GK1', 'CK1', 'GK2', 'CK2'].forEach(function (t) { if (FOLDERS[g][t]) r.push({ id: FOLDERS[g][t], label: 'Lớp ' + g + '/' + t }); }); });
+   ['10', '11', '12'].forEach(function (g) { ['TX1', 'TX2', 'TX3', 'TX4', 'TX5', 'TX6', 'GK1', 'CK1', 'GK2', 'CK2'].forEach(function (t) { if (FOLDERS[g][t]) r.push({ id: FOLDERS[g][t], label: 'Lớp ' + g + '/' + t }); }); });
    return r;
 }
 
@@ -671,7 +673,17 @@ async function parseXlsxSmart(buf) {
 async function loadAnswers(file) {
    var j = await driveGet({ action: 'get', fileId: file.id }), buf = b64ToBytes(j.b64);
    if (/\.xlsx$/i.test(file.name) || j.mime === MIME_XLSX) return parseXlsxSmart(buf);
+   if (/\.pdf$/i.test(file.name) || j.mime === 'application/pdf') {   // PDF: Gemini đọc trực tiếp
+      if (!window.TNMReadPdf) throw new Error('Chưa nạp được bộ đọc PDF');
+      return window.TNMReadPdf(j.b64);
+   }
    return window.TNMAnswerParser.parse(buf, { JSZip: window.JSZip, DOMParser: window.DOMParser });
+}
+// PDF trùng tên với Word/Excel thì bỏ PDF (đọc Word/Excel chính xác hơn)
+function dropDupPdf(list) {
+   function base(f) { return f.name.replace(/\.[^.]+$/, ''); }
+   var other = {}; list.forEach(function (f) { if (!/\.pdf$/i.test(f.name)) other[base(f)] = 1; });
+   return list.filter(function (f) { return !/\.pdf$/i.test(f.name) || !other[base(f)]; });
 }
 async function ensureDocx() {
    if (window.docx && window.docx.ImageRun) return;
@@ -690,7 +702,8 @@ async function makeQrFor(file, folderId, opts) {
    var p = await loadAnswers(file);
    if (!Object.keys(p.codes).length) throw new Error('Không đọc được mã đề nào trong "' + file.name + '" (bảng không đúng mẫu?)');
    if (opts.confirm !== false) {
-      var msg = '📄 ' + file.name + '\n' + summary(p) + (p.warnings.length ? '\n\n⚠️ ' + p.warnings.slice(0, 5).join('\n⚠️ ') : '') + '\n\nTạo QR TNMaker và ghi vào Drive?';
+      var ai = p.ai ? '\n\n🤖 AI đọc từ PDF, hãy đối chiếu:\n' + Object.keys(p.codes).map(function (k) { var c = p.codes[k]; return k + ': ' + c.mc.join('') + ' | ' + c.tf.join(' ') + ' | ' + c.sa.join(' ; '); }).join('\n') : '';
+      var msg = '📄 ' + file.name + '\n' + summary(p) + ai + (p.warnings.length ? '\n\n⚠️ ' + p.warnings.slice(0, 5).join('\n⚠️ ') : '') + '\n\nTạo QR TNMaker và ghi vào Drive?';
       if (!window.confirm(msg)) return { skipped: true };
    }
    await ensureDocx();
@@ -704,16 +717,16 @@ async function makeQrFor(file, folderId, opts) {
 }
 function isAnswerFile(f) {
    if (/^(QR_|TNM_)/i.test(f.name)) return false;
-   if (!(/\.(docx|xlsx)$/i.test(f.name) || f.mime === MIME_GDOC)) return false;
+   if (!(/\.(docx|xlsx|pdf)$/i.test(f.name) || f.mime === MIME_GDOC)) return false;
    return /^(DaT?\d|DaT?_|Da\d|đáp án|dap_?an)/i.test(f.name.normalize ? f.name.normalize('NFC') : f.name);
 }
 // 1) thư mục công cụ: tìm MỌI file đáp án chưa có QR_<tên> → tạo QR cùng thư mục
 async function convertToolFolder(log) {
    var files = (await driveGet({ action: 'list', folderId: TOOL_FOLDER })).files;
    var have = {}; files.forEach(function (f) { have[f.name] = 1; });
-   var todo = files.filter(function (f) {
+   var todo = dropDupPdf(files).filter(function (f) {
       if (/^(QR_|TNM_)/i.test(f.name)) return false;
-      if (!(/\.(docx|xlsx)$/i.test(f.name) || f.mime === MIME_GDOC)) return false;
+      if (!(/\.(docx|xlsx|pdf)$/i.test(f.name) || f.mime === MIME_GDOC)) return false;
       var base = f.name.replace(/\.[^.]+$/, '');
       return !have['QR_' + base + '.docx'] && !have['QR_' + base + '_1.png'];
    }).sort(function (a, b) { return b.updated - a.updated; });
@@ -737,7 +750,7 @@ async function scanSchool(log) {
    for (var i = 0; i < fs.length; i++) {
       var files; try { files = (await driveGet({ action: 'list', folderId: fs[i].id })).files; } catch (e) { log && log('⚠️ ' + fs[i].label + ': ' + e.message); continue; }
       var have = {}; files.forEach(function (f) { have[f.name] = 1; });
-      files.filter(isAnswerFile).forEach(function (f) {
+      dropDupPdf(files.filter(isAnswerFile)).forEach(function (f) {
          var base = f.name.replace(/\.[^.]+$/, '');
          if (!have['QR_' + base + '.docx'] && !have['QR_' + base + '_1.png']) todo.push({ file: f, folder: fs[i].id, label: fs[i].label });
       });
@@ -794,7 +807,7 @@ function buildPanel() {
 if (typeof window.TNM_EXPORT_XLSX === 'undefined') window.TNM_EXPORT_XLSX = true;
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildPanel); else buildPanel();
 
-window.TNMakerDrive = { hook: hook, afterExport: afterExport, convertToolFolder: convertToolFolder, scanSchool: scanSchool, detectType: detectType, yearTag: yearTag, classify: classify, baseName: baseName, isAnswerFile: isAnswerFile, FOLDERS: FOLDERS, parseXlsxSmart: parseXlsxSmart, ensureDocx: ensureDocx, version: '1.5' };
+window.TNMakerDrive = { hook: hook, afterExport: afterExport, convertToolFolder: convertToolFolder, scanSchool: scanSchool, detectType: detectType, yearTag: yearTag, classify: classify, baseName: baseName, isAnswerFile: isAnswerFile, FOLDERS: FOLDERS, parseXlsxSmart: parseXlsxSmart, ensureDocx: ensureDocx, version: '1.6' };
 })();
 
 ;
@@ -959,7 +972,7 @@ var HELP_HTML = '<h2>📖 Hướng dẫn nhanh — tạo QR đáp án cho TNMake
 '<b>Cách A. Từ file của giáo viên (nhanh nhất)</b><ol>' +
 '<li>Bấm <b>📁 Chọn thư mục chứa đề</b> → chọn thư mục có file đáp án (dùng Chrome hoặc Edge; bấm "Cho phép" khi trình duyệt hỏi).</li>' +
 '<li>Form tự tìm file đáp án (tên bắt đầu <i>Da…</i> hoặc có chữ <i>đáp án</i>, định dạng Word hoặc Excel) và điền vào bảng. Nếu đã từng lưu form ở thư mục này, form tự nạp lại bản đã lưu.</li>' +
-'<li>Thư mục có nhiều file → chọn file khác ở danh sách thả xuống cạnh nút. Muốn chọn thẳng một file → bấm <b>📄 Đọc file Word/Excel đáp án…</b></li></ol>' +
+'<li>Thư mục có nhiều file → chọn file khác ở danh sách thả xuống cạnh nút. Muốn chọn thẳng một file → bấm <b>📄 Đọc file Word/Excel/PDF đáp án…</b></li></ol>' +
 '<b>Cách B. Dán từ Word / Excel</b><ol>' +
 '<li>Mở file đáp án, bôi đen bảng đáp án của <u>một phần</u> rồi <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>' +
 '<li>Bấm vào ô <b>Câu 1</b> của phần đó trong form rồi <kbd>Ctrl</kbd>+<kbd>V</kbd>. Form tự bỏ cột "Câu", nhận mã đề ở hàng tiêu đề, đổi dấu phẩy thập phân. Làm lần lượt Phần I → II → III.</li>' +
@@ -1005,7 +1018,7 @@ function build() {
    '<div class="tb">' +
    '<button type="button" id="f-dir" class="pri">📁 Chọn thư mục chứa đề</button>' +
    '<select id="f-cand" style="max-width:260px;display:none"></select>' +
-   '<button type="button" id="f-file">📄 Đọc file Word/Excel đáp án…</button>' +
+   '<button type="button" id="f-file">📄 Đọc file Word/Excel/PDF đáp án…</button>' +
    '<button type="button" id="f-ai" title="Gemini đọc đáp án trong ảnh đang xem (khung bên phải) rồi điền vào bảng">🤖 Đọc ảnh đáp án</button>' +
    '<button type="button" id="f-key" title="Nhập / đổi khóa Gemini API">🔑</button>' +
    '<button type="button" id="f-add">➕ Thêm mã đề</button>' +
@@ -1028,7 +1041,7 @@ function build() {
    '<button type="button" id="f-rd">🔍 Đọc lại để đối chiếu</button>' +
    '<span style="color:#666;font-size:12px">Phím: Enter/↓ xuống ô dưới · dán cột ở ô gạch đứt · Ctrl+V dán bảng</span></div>';
    document.body.appendChild(root);
-   var fi = el('input', { type: 'file', id: 'f-fi', accept: '.docx,.xlsx,.json', style: 'display:none' });
+   var fi = el('input', { type: 'file', id: 'f-fi', accept: '.docx,.xlsx,.pdf,.json', style: 'display:none' });
    var ii = el('input', { type: 'file', id: 'f-ii', accept: 'image/*', multiple: 'multiple', style: 'display:none' });
    var di = el('input', { type: 'file', id: 'f-di', style: 'display:none' }); di.setAttribute('webkitdirectory', ''); di.setAttribute('multiple', '');
    root.appendChild(fi); root.appendChild(ii); root.appendChild(di);
@@ -1278,7 +1291,7 @@ function answerNameOk(n) {
 function isAnswerName(n) {
    n = nfc(n);
    if (/^(QR_|TNM_|~\$)/i.test(n)) return false;
-   if (!/\.(docx|xlsx)$/i.test(n)) return false;
+   if (!/\.(docx|xlsx|pdf)$/i.test(n)) return false;
    return answerNameOk(n);
 }
 function isAnswerImg(n) {      // Da.JPG, Da_1.jpg, dap_an.png … (ảnh chụp đáp án)
@@ -1309,7 +1322,7 @@ async function pickDir() {
 async function afterScan() {
    var sel = $('#f-cand'); sel.innerHTML = '';
    var rank = { json: 0, doc: 1, img: 2 };
-   S.cands.sort(function (a, b) { return (rank[a.kind] - rank[b.kind]) || b.time - a.time; });
+   S.cands.sort(function (a, b) { return (rank[a.kind] - rank[b.kind]) || /\.pdf$/i.test(a.name) - /\.pdf$/i.test(b.name) || b.time - a.time; });
    S.cands.forEach(function (c, k) { var o = el('option', { value: k, text: (c.kind === 'json' ? '💾 ' : c.kind === 'img' ? '🖼 ' : '📄 ') + c.rel + '  (' + new Date(c.time).toLocaleDateString('vi-VN') + ')' }); sel.appendChild(o); });
    sel.style.display = S.cands.length ? '' : 'none';
    // ảnh đáp án trong thư mục → đưa vào khung xem ảnh bên phải
@@ -1344,13 +1357,22 @@ async function loadCand(k) {
 async function loadFile(f, label) {
    var gwx = $('#f-gw'); if (gwx) gwx.classList.remove('ai');
    var name = f.name, buf = await f.arrayBuffer(), p;
-   if (/\.json$/i.test(name)) { fromJson(JSON.parse(new TextDecoder('utf-8').decode(buf))); S.base = S.base || ''; }
+   if (/\.pdf$/i.test(name)) {
+      var got = await readPdf(await fileB64(f));
+      fromMap(got.codes); S.barem = []; S.base = name.replace(/\.[^.]+$/, '');
+      S.title = titleFor(name, S.dirName) || got.title || S.base;
+      render(); refreshToolbar(); setLoaded('🤖 ' + (label || name)); status(); saveDraft();
+      $('#f-gw').classList.add('ai');
+      $('#f-st').textContent += '   |   🤖 AI đọc từ PDF — hãy đối chiếu từng ô với file trước khi tạo QR';
+      return;
+   }
+   if (/\.json$/i.test(name)) { var o = JSON.parse(new TextDecoder('utf-8').decode(buf)); fromJson(o); S.base = o.base || ''; S.title = fixTitle(S.title, S.base, S.dirName); }
    else {
       if (/\.xlsx$/i.test(name)) { var D = window.TNMakerDrive; if (!D || !D.parseXlsxSmart) throw new Error('Thiếu bộ đọc Excel'); p = await D.parseXlsxSmart(buf); }
       else p = await window.TNMAnswerParser.parse(buf, { JSZip: window.JSZip, DOMParser: window.DOMParser });
       if (!Object.keys(p.codes).length) throw new Error('Không đọc được mã đề nào trong "' + name + '" (bảng không đúng mẫu?) — bạn có thể dán bảng hoặc nhập tay');
       fromMap(p.codes); S.barem = p.barem || []; S.base = name.replace(/\.[^.]+$/, '');
-      if (!S.title) S.title = S.base;
+      S.title = titleFor(name, S.dirName) || S.base;   // luôn lấy theo file mới, không giữ tiêu đề đề cũ
       if (p.warnings && p.warnings.length) setTimeout(function () { $('#f-st').textContent += '   ⚠️ ' + p.warnings.slice(0, 3).join(' · '); }, 0);
    }
    render(); refreshToolbar(); setLoaded(label || name); status(); saveDraft();
@@ -1377,7 +1399,7 @@ var AI_PROMPT = 'Đây là ảnh chụp ĐÁP ÁN một đề kiểm tra Vật l
    '{"title":"...","codes":[{"code":"0201","mc":["C","B"],"tf":["SĐSĐ","ĐSSS"],"sa":["3","56,6"]}]}. ' +
    'Quy tắc: mc là mảng đáp án A/B/C/D theo thứ tự câu 1,2,3…; tf là mảng theo thứ tự câu 1,2…, mỗi phần tử đúng 4 kí tự chỉ gồm Đ hoặc S; ' +
    'sa là mảng theo thứ tự câu 1,2…, giữ nguyên số như in (dấu phẩy thập phân), không thêm đơn vị; ' +
-   'title là tiêu đề in đầu tờ, dạng "Đáp án đề kiểm tra giữa kỳ HK1 2026-2027 – Vật lí 10" (đúng kì, năm học, môn, khối trong ảnh). ' +
+   'title là tiêu đề in đầu tờ: chép đúng loại bài (giữa kỳ / cuối kỳ / thường xuyên), học kỳ, năm học, môn, khối ĐANG IN trên tờ; không tự đoán, không thấy thì để "". ' +
    'Tuyệt đối không bịa: ô nào không đọc rõ thì để chuỗi rỗng "" (riêng tf dùng ? cho ý không rõ). Phải liệt kê đủ mọi mã đề có trong ảnh.';
 var aiBusy = false;
 
@@ -1463,7 +1485,7 @@ function applyAi(ai, name) {
       }
    }
    fromMap(ai.codes); S.barem = []; S.base = '';
-   S.title = ai.title ? ai.title + ' (đọc từ ảnh ' + name + ')' : (S.title || '(đọc từ ảnh ' + name + ')');
+   S.title = fixTitle(ai.title, name, S.dirName) || titleFor(name, S.dirName) || S.title;
    render(); refreshToolbar(); setLoaded('🤖 đọc từ ảnh ' + name); status(); saveDraft();
    $('#f-gw').classList.add('ai');
    var rb = $('#f-rb'); rb.classList.add('on'); readback();
@@ -1487,6 +1509,33 @@ async function readImageGemini(opt) {
    } catch (e) { $('#f-st').textContent = '⚠️ ' + e.message; throw e; }
    finally { aiBusy = false; btn.disabled = false; }
 }
+// Tiêu đề suy từ tên file / tên thư mục: CK1 → cuối kì HK1, GK1 → giữa kì HK1, TX2 → thường xuyên 2
+function titleFor(name, dir) {
+   var s = nfc((name || '') + ' | ' + (dir || ''));
+   var k = s.match(/(?:^|[^a-zà-ỹ])(CK|GK|TX)[ _.\-]?(III|II|I|\d)(?![a-z0-9])/i);
+   if (!k) return '';
+   var t = k[1].toUpperCase(), num = { I: 1, II: 2, III: 3 }[k[2].toUpperCase()] || k[2];
+   var y = s.match(/(20\d\d)\s*[-–_]\s*(20\d\d)/), ys = y ? y[1] + '-' + y[2] : '';
+   if (!ys) { var z = s.match(/(?:^|[._ ])(\d\d)-(\d\d)(?!\d)/); if (z && +z[2] === +z[1] + 1) ys = '20' + z[1] + '-20' + z[2]; }
+   var g = s.match(/(?:VL|v.t\s*l.|l.p|kh.i)[ _]*(1[0-2])(?!\d)/i) || s.match(/(?:^|[_ ])(1[0-2])(?=[_ .](?:CK|GK|TX))/i);
+   return 'Đáp án đề kiểm tra ' + (t === 'CK' ? 'cuối kì HK' : t === 'GK' ? 'giữa kì HK' : 'thường xuyên ') + num + (ys ? ' ' + ys : '') + (g ? ' – Vật lí ' + g[1] : '');
+}
+// Bỏ đuôi "(đọc từ ảnh …)"; nếu loại bài trong tiêu đề trái với tên file thì lấy theo tên file
+function fixTitle(title, name, dir) {
+   var t = nfc(title || '').replace(/\s*\(đọc từ ảnh[^)]*\)/i, '').trim(), want = titleFor(name, dir);
+   function kind(x) { return /cuối k/i.test(x) ? 'CK' : /giữa k/i.test(x) ? 'GK' : /thường xuyên/i.test(x) ? 'TX' : ''; }
+   return want && kind(t) && kind(t) !== kind(want) ? want : t;
+}
+function fileB64(f) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1]); }; r.onerror = function () { no(new Error('Không đọc được file')); }; r.readAsDataURL(f); }); }
+async function readPdf(b64) {
+   var key = getKey(false);
+   if (!key) throw new Error('Đọc PDF cần khóa Gemini API — mở form QR đáp án, bấm 🔑 để nhập');
+   var st = $('#f-st'); if (st) st.textContent = '⏳ Gemini đang đọc file PDF… (khoảng 10–60 giây)';
+   var r = parseAi(await callGemini(key, [{ text: AI_PROMPT.replace('Đây là ảnh chụp', 'Đây là file PDF') }, { inline_data: { mime_type: 'application/pdf', data: b64 } }]));
+   return { codes: r.codes, title: r.title, barem: [], warnings: [], ai: true };
+}
+window.TNMReadPdf = readPdf;
+window.TNMTitle = { titleFor: titleFor, fixTitle: fixTitle };
 function jsonName() {      // mỗi khối một file: dap_an_form_tnmaker_K10.json (không ghi đè nhau)
    var m = nfc(S.title || '').match(/(?:v.t\s*l.|kh.i|l.p)\s*(1[0-2])/i);
    return m ? 'dap_an_form_tnmaker_K' + m[1] + '.json' : JSON_NAME;
