@@ -268,7 +268,7 @@
     "VDC": 0
    },
    "trueFalse": {
-    "B": 0,
+    "B": 1,
     "H": 0,
     "VD": 0,
     "VDC": 0
@@ -327,8 +327,8 @@
    },
    "essay": {
     "B": 0,
-    "H": 0,
-    "VD": 1,
+    "H": 1,
+    "VD": 0,
     "VDC": 0
    },
    "essay_multi": {
@@ -379,8 +379,8 @@
    },
    "essay": {
     "B": 0,
-    "H": 0,
-    "VD": 1,
+    "H": 1,
+    "VD": 0,
     "VDC": 0
    },
    "essay_multi": {
@@ -400,15 +400,15 @@
    "VDC": 0
   },
   "trueFalse": {
-   "B": 5,
+   "B": 6,
    "H": 2,
    "VD": 0,
    "VDC": 0
   },
   "essay": {
    "B": 1,
-   "H": 1,
-   "VD": 2,
+   "H": 3,
+   "VD": 0,
    "VDC": 0
   },
   "essay_multi": {
@@ -418,20 +418,20 @@
    "VDC": 0
   }
  },
- "timestamp": "2026-12-02T12:01:26.940Z",
+ "timestamp": "2026-12-28T07:32:06.928Z",
  "version": "1.1",
  "settings": {
   "v": 1,
   "tfByItem": true,
   "tfStrict": true,
   "borrow": true,
-  "purpose": "final",
+  "purpose": "regular",
   "thoiGian": 55,
   "controls": {
    "test-grade": "10",
-   "test-task": "TX1",
+   "test-task": "CK1",
    "matrix-selector": "matrix_10_3_15_CK1_846886",
-   "ck-gk-percent": "30",
+   "ck-gk-percent": "47",
    "es-preset": "custom",
    "es-mc": "0.5",
    "es-tf1": "0.75",
@@ -442,5 +442,277 @@
    "es-es": "3"
   },
   "scoring": "GK"
- }
+ },
+ "dacTa": [
+  {
+   "name": "BÀI 1: Làm quen với Vật lí",
+   "req": "Nhận biết- Nêu được đối tượng nghiên cứu của Vật lí học và mục tiêu của môn Vật lí.- Phân tích được một số ảnh hưởng của vật lí đối với cuộc sống, đối với sự phát triển của khoa học, công nghệ và kĩ thuật.- Nêu được một số ví dụ về phương pháp nghiên cứu vật lí (phương pháp thực nghiệm và phương pháp lí thuyết).",
+   "v": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BÀI 2: Các quy tắc an toàn trong phòng thực hành Vật lí.",
+   "req": "Nhận biết- Nêu được các quy tắc an toàn trong phòng thực hành.- Biết các biển cảnh báo cùng một số trang thiết bị bảo hộ thường gặp.- Nêu được các nguy cơ mất an toàn trong khi sử dụng thiết bị thí nghiệm vật lí.",
+   "v": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BÀI 3: Thực hành tính sai số trong phép đo. Ghi kết quả đo",
+   "req": "Nhận biết - Hiểu được sai số tuyệt đối và sai số tỉ đối trong các phép đo. - Phân biệt được sai số tuyệt đối với sai số tỉ đốiThông hiểu- Hiểu và nhận dạng được các chữ số có nghĩa trong cách ghi kết quả phép đo có sai số.- Hiểu được công thức tính sai số tuyệt đối và sai số tỉ đối- Hiểu được cách ghi kết quả đo và sai số của phép đo",
+   "v": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BÀI 4: Độ dịch chuyển và quãng đường đi được.",
+   "req": "Thông hiểu - Từ hình ảnh hoặc ví dụ thực tiễn, định nghĩa được độ dịch chuyển. - So sánh được quãng đường đi được và độ dịch chuyển.- Xác định được độ dịch chuyển tổng hợp.",
+   "v": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BÀI 5: Tốc độ và vận tốc",
+   "req": "Vận dụng - Biết cách tính được tốc độ trung bình, vận tốc trung bình của vật.- Biết vận dụng công thức cộng vận tốc để  tìm vận tốc tổng hợp.",
+   "v": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "BÀI 6: Thực hành đo tốc độ của vật chuyển động",
+   "req": "Nhận biết    - Viết được các công thức liên quan đến đo tốc độ của vật chuyển động.- Nắm được công dụng của các dụng cụ trong thí nghiệm. Thông hiểu- Biết cách ghi kết quả đo trong thực hành.- Nắm được công thức tính sai số và tính được sai số trong bài thực hành.",
+   "v": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BÀI 7: Đồ thị độ dịch chuyển thời gian",
+   "req": "Nhận biết- Biết cách đọc đồ thị d-t.- Xác định được vị trí và vận tốc của vật ở bất kì thời điểm nào dựa vào đồ thị hoặc một ví dụn thực tế.",
+   "v": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Bài 8: Chuyển động thẳng biến đổi. Gia tốc",
+   "req": "Nhận biết- Nêu được thế nào là chuyển động biến đổi.- Nêu được khái niệm gia tốc và viết được công thức tính gia tốc, đơn vị của gia tốc trong chuyển động biến đổi. Thông hiểu- Lấy được ví dụ trong thực tế về chuyển động biến đổi (nhanh dần và chậm dần).  - Nắm được chiều của véc tơ vận tốc và véc tơ gia tốc khi vật chuyển động nhanh dần, khi nào vật chuyển động chậm dần. - Tính được gia tốc, thời gian một bước tính thông qua công thức gia tốc",
+   "v": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Bài 9: Chuyển động thẳng biến đổi đều",
+   "req": "Nhận biết- Nêu được vận tốc tức thời là gì và đặc điểm của vận tốc tức thời.- Nêu được đặc điểm của vectơ gia tốc trong chuyển động thẳng nhanh dần đều, trong chuyển động thẳng chậm dần đều.- Viết được các công thức của chuyển động thẳng biến đổi đều. Vận dụng- Biết cách vận dụng công thức và tính được các đại lượng trong các công thức: vt = v0 + at; s = v0t +  [HÌNH] at2; v2 – v02 = 2ad.  - Vận dụng giải các bài toán liên quan đến đồ thị v-t của chuyển động thẳng đều, thẳng biến đổi đều.",
+   "v": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "Bài 10: Sự rơi tự do",
+   "req": "Nhận biết- Xác định được gia tốc rơi tự do của vật.- Nêu được đặc điểm về gia tốc rơi tự do.- Xác định được vận tốc và gia tốc của chuyển động rơi tự do. Thông hiểu - Xác định được độ dịch chuyển, quãng đường đi được của một chuyển động rơi tự do.- Biết cách xác định gia tốc rơi tự do của vật.- Xác định được vận tốc và gia tốc của chuyển động rơi tự do. - Xác định được độ dịch chuyển, quãng đường đi được của một chuyển động rơi tự do.",
+   "v": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Bài 11: Thực hành đo gia tốc rơi tự do",
+   "req": "Nhận biết    - Viết được các công thức liên quan đến độ cao của vật rơi tự do. - Nắm được công dụng của các dụng cụ trong thí nghiệm. - Biết cách ghi kết quả đo trong thực hành.",
+   "v": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Bài 12: Chuyển động ném",
+   "req": "Nhận biết- Nêu được chuyển động ném ngang, ném xiên. -Nêu được ví dụ về chuyển động ném ngang và ném xiên. - Nêu được quỹ đạo chuyển động của chuyển động ném ngang, ném xiên. - Viết được các công thức tính thời gian, tầm xa, vận tốc chạm đất của chuyển động ném ngang và công thức tính tầm cao, tầm xa ném xiên.Vận dụng - Giải được bài toán về chuyển động của vật ném ngang, ném xiên: Xác định vận tốc ném, thời gian ném, tầm ném xa,vận tốc chạm đất.",
+   "v": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "Bài 13: Tổng hợp và phân tích lực",
+   "req": "Nhận biết- Nêu được khái niệm phép tổng hợp lực, phép phân tích lực. - Nêu được đặc điểm các lực cân bằng, không cân bằng.- Viết được biểu thức hợp lực, biểu thức độ lớn của hợp lực.- Nêu được đặc điểm các lực cân bằng,  của hai lực, ba lực không cân bằng trong thực tế.- Nêu được các quy tắc phân tích lực, các bước tổng hợp hai lực đồng quy. Thông hiểu- Hiểu được đặc điểm các lực cân bằng,  của hai lực, ba lực không cân bằng trong thực tế.- Nêu được các quy tắc tổng hợp phân tích lực.- Hiểu được công thức tổng hợp hai lực cùng phương cùng chiều, cùng phương ngược chiều, vuông góc.",
+   "v": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Bài 14: Định luật 1 Newton",
+   "req": "Nhận biết- Phát biểu được định luật I Niu-tơn và ý nghĩa của định luật I- Nêu được khái niệm quán tính. - Nêu được một số ví dụ về quán tính của vật để giải thích một số hiện tượng thường gặp trong đời sống và kĩ thuật.",
+   "v": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Bài 15: Định luật 2 Newton",
+   "req": "Nhận biết - Nêu được mối quan hệ giữa lực, khối lượng và gia tốc được thể hiện trong định luật II Niu-tơn và viết được hệ thức của định luật này. - Nêu được các đơn vị của các đại lượng có trong biểu thức định luật 2 Newton- Nêu được khối lượng là đại lượng đặc trưng cho  mức quán tính của vật. Thông hiểu- Trình bày mối quan hệ giữa khối lượng và quán tính của vật trong một số trường hợp thực tiễn. - Xác định được mối quan hệ giữa lực, khối lượng và gia tốc của vật. - Vận dụng được định luật II Newton vào những bài toán đơn giản.",
+   "v": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
 }
