@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tự học Vật lí</title>
+<title>Phụ đạo Vật lí</title>
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--tx:#1b2430;--mu:#5d6b7d;--pr:#2563eb;--ok:#15803d;--bad:#b91c1c;--wa:#b45309;--bd:#dde3ec}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1520;--card:#18212f;--tx:#e6ebf2;--mu:#9aa8bb;--pr:#5b8dfa;--ok:#4ade80;--bad:#f87171;--wa:#fbbf24;--bd:#2a3648}}
@@ -47,7 +47,7 @@ function loi(e){ if (/hết hạn|đăng nhập lại/.test(e.message)) { bai = 
 
 function dangNhap(thongBao){
   clearInterval(timer);
-  app.innerHTML = '<div class="card"><h1>Tự học Vật lí</h1><p class="mu">Đăng nhập bằng ID, họ tên như trong danh sách lớp và mã riêng.</p>'
+  app.innerHTML = '<div class="card"><h1>Phụ đạo Vật lí</h1><p class="mu">Đăng nhập bằng ID, họ tên như trong danh sách lớp và mã riêng.</p>'
    +'<input type="text" id="i1" placeholder="ID học sinh" autocomplete="off"><input type="text" id="i2" placeholder="Họ và tên" autocomplete="off"><input type="text" class="pin" id="i3" placeholder="Mã riêng (6 số)" autocomplete="off" inputmode="numeric">'
    +'<p class="err" id="e">'+esc(thongBao||'')+'</p><button id="b">Vào học</button></div>';
   ['i1','i2','i3'].forEach(i => $(i).onkeydown = e => { if (e.key === 'Enter') $('b').click(); });
